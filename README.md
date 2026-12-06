@@ -27,6 +27,7 @@ Die Datei kann auf einen USB-Stick, ein Netzlaufwerk oder in eine Cloud-Ablage k
 * Ein Hintergrundbild (z. B. ein eingescannter Hallengrundriss) wird mit in der JSON-Datei gespeichert.
 
 Ein fertiger Beispielplan liegt unter [`beispiele/halle-kork-nikolausfeier.json`](beispiele/halle-kork-nikolausfeier.json).
+Er wurde nach einer Skizze erstellt; die Original-Skizze liegt als Hintergrundbild bei (Reiter **Ebenen** → „Hintergrundbild“ einblenden).
 
 ## Funktionen
 

@@ -2223,44 +2223,69 @@ function genPlace(){
 
 /* ===================== Beispielplan ===================== */
 function buildExample(){
+  // Halle Kork – Bestuhlung Nikolausfeier, nach der Skizze (Maße in cm, x nach rechts, y nach unten)
   const d=newDoc();
-  d.meta={title:'Halle Kork – Bestuhlung Nikolausfeier',event:'Nikolausfeier',date:'2026-12-06',author:'',notes:'Beispielplan nach Skizze.\nTischabstand 1,55 m (Tischkante zu Tischkante), Tischabstand zum Läufer 1,80 m.\nBeginn 4,40 m mit erstem Tisch.'};
+  d.meta={title:'Halle Kork – Bestuhlung Nikolausfeier',event:'Nikolausfeier',date:'',author:'',notes:'Nach Skizze (Foto) erstellt – Grundlage zum Nachbessern.\nAnnahmen: Halle 45 × 30 m (aus den Tischgrößen geschätzt), Tische 220 × 80 cm mit je 3 Stühlen pro Längsseite, Läufer-Bahnen 2,25 m breit.\nMaße laut Skizze: Beginn 4,40 m mit erstem Tisch · Tischabstand 1,55 m (Kante zu Kante) · Tischabstand zum Läufer 1,80 m · unten ca. 1,60 m vom Läufer zum Tisch.\nRot markierte Tische sind in der Skizze blau durchgestrichen: prüfen und ggf. löschen (ein Klick wählt alle, dann Entf).\nBlau gestrichelte Flächen und blaue Pfeile = blaue Ergänzungen der Skizze, graue Pfeile/Texte = Bleistift-Notizen.'};
   d.halls.push(normHall({id:uid('h'),name:'Halle Kork',pts:[[0,0],[4500,0],[4500,3000],[0,3000]],wall:25,wallColor:'#5b8def'}));
   const O=[],add=o=>{const n=normObj(Object.assign({cat:kindCat(o.kind)},o));O.push(n);return n;};
-  const block=(x0,y0,cols,rows,{ang=0,center=null,seats=3,label}={})=>{
-    const g=uid('g'),objs=[];
-    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) objs.push(normObj({kind:'table',name:'Tisch',cat:CAT_TABLES,x:x0+c*220+110,y:y0+r*235+40,w:220,h:80,seats:{t:seats,b:seats,l:0,r:0},group:g}));
-    if(ang){rotateObjs(objs,ang);}
-    if(center){const b=boxC(selBox(objs));objs.forEach(o=>translateObj(o,center[0]-b[0],center[1]-b[1]));}
-    O.push(...objs);return objs;
-  };
-  block(440,460,3,4);                         // linker Block
-  block(2867,180,4,1);block(2867,415,5,4);    // rechter Block
-  add({kind:'zone',name:'Aktionsfläche',x:1998,y:890,w:1340,h:1340,color:'#90a4ae',label:'',opacity:0.12});
-  add({kind:'carpet',name:'Läufer',x:1888,y:780,w:1560,h:224,rot:90,label:'Läufer'});
-  add({kind:'text',name:'Text',x:2390,y:1300,label:'Aktionsfläche',fontSize:60,bold:true,color:'#455a64'});
-  add({kind:'stage',name:'Nikolaus',x:2535,y:115,w:190,h:200,color:'#ef9a9a',label:'Nikolaus'});
-  add({kind:'tree',name:'Weihnachtsbaum',x:2800,y:130,w:150,h:150});
-  for(const [x,y,r] of [[1256,484,90],[1256,1076,90],[2722,484,90],[2722,1076,90],[1672,1651,0],[2337,1651,0]]) add({kind:'bench',name:'Bank',x,y,w:500,h:40,rot:r,color:'#5b8def',capacity:10});
-  for(let k=0;k<6;k++){const g=uid('g');for(let i=0;i<3;i++) O.push(normObj({kind:'table',name:'Tisch',cat:CAT_TABLES,x:1314+k*260,y:1907+i*220,w:220,h:80,rot:90,seats:{t:3,b:3,l:0,r:0},group:g}));}
-  block(0,0,3,1,{ang:-20,center:[760,1610]});block(0,0,3,1,{ang:-45,center:[820,2050]});
-  block(0,0,3,1,{ang:28,center:[3420,1740]});block(0,0,3,1,{ang:42,center:[3140,2080]});
-  add({kind:'line',name:'Schwarze Linie',pts:[[3745,40],[3745,1762]],width:6,color:'#111111'});
-  add({kind:'line',name:'Schwarze Linie',pts:[[1094,2009],[2062,2009]],width:6,color:'#111111'});
-  add({kind:'dim',name:'Maßlinie',pts:[[0,380],[440,380]],fontSize:34});
-  add({kind:'dim',name:'Maßlinie',pts:[[1165,540],[1165,695]],fontSize:30});
-  add({kind:'dim',name:'Maßlinie',pts:[[3967,1080],[3967,1250]],fontSize:30,label:''});
-  for(let i=0;i<3;i++) add({kind:'table',name:'Verkaufstisch',x:4320,y:500+i*220,w:220,h:80,rot:90,seats:{t:0,b:0,l:0,r:0},color:'#ffe0b2'});
-  add({kind:'text',name:'Text',x:4120,y:720,label:'Verkauf',fontSize:55,bold:true,rot:-90});
-  add({kind:'box',name:'Getränkestand',x:4300,y:2300,w:300,h:80,rot:90,color:'#b2dfdb',label:'Getränke 1'});
-  const ex1=add({kind:'exit',name:'Notausgang',x:0,y:1600,w:150,h:25}),ex2=add({kind:'exit',name:'Notausgang',x:4500,y:1530,w:150,h:25}),dr=add({kind:'door2',name:'Eingang',x:1888,y:0,w:220,h:25,label:'Eingang Regie'});
-  add({kind:'text',name:'Text',x:640,y:270,label:'Beginn 4,40 m mit erstem Tisch\nTischabstand 1,55 m',fontSize:42});
-  add({kind:'text',name:'Text',x:5250,y:250,label:'Beginn schwarzer Strich\nTischabstand zum Läufer 1,80 m\nTischabstand 1,55 m',fontSize:45,bg:true});
-  add({kind:'line',name:'Pfeil',pts:[[4760,250],[3800,90]],width:8,color:'#1e63d6',arrowEnd:true});
-  add({kind:'extinguisher',name:'Feuerlöscher',x:120,y:1450,w:40,h:40});
-  add({kind:'extinguisher',name:'Feuerlöscher',x:4380,y:1700,w:40,h:40});
+  const SK='#1e63d6',PEN='#6b7280',gX=uid('g');
+  const strike=o=>Object.assign(o,{name:'Tisch (gestrichen?)',color:'#ffcdd2',chairColor:'#ef9a9a',group:gX,note:'In der Skizze blau durchgestrichen – prüfen und ggf. löschen'});
+  // n Tische 220×80 (je 3 Stühle pro Längsseite) aneinander, Mitte (cx,cy), Richtung ang in Grad
+  const row=(cx,cy,n,ang=0,g=uid('g'))=>{const a=ang*Math.PI/180,r=[];for(let i=0;i<n;i++){const t=(i-(n-1)/2)*220;r.push(add({kind:'table',name:'Tisch',x:r2(cx+t*Math.cos(a)),y:r2(cy+t*Math.sin(a)),w:220,h:80,rot:ang,seats:{t:3,b:3,l:0,r:0},group:g}));}return r;};
+  const P=2.35*100; // Reihenabstand: 80 cm Tisch + 1,55 m
+  // Läufer: 6 Bahnen à 2,25 m, rechte Kante 1,80 m vor dem rechten Block; mittlere Bahn bis zum Eingang Regie
+  for(let i=0;i<6;i++){const x=1422.5+i*225,y0=i===2?5:215,y1=1525;add({kind:'carpet',name:'Läufer',x,y:(y0+y1)/2,w:y1-y0,h:225,rot:90,color:'#d32f2f',opacity:0.32,label:i===2?'Läufer':''});}
+  // Linker Block: 4 Reihen × 3 Tische, Beginn 4,40 m
+  {const g=uid('g');for(let r=0;r<4;r++) row(770,485+r*P,3,0,g);}
+  // Rechter Block: Reihe 1 mit 4 Tischen bis zum schwarzen Strich, Reihen 2–5 mit 5. Tisch dahinter
+  {const g=uid('g');const r1=row(3280,215,4,0,g);strike(r1[3]);
+   for(let r=1;r<5;r++){const t=row(3390,215+r*P,5,0,g);strike(t[3]);strike(t[4]);}}
+  // Unterer Block: 6 Spalten × 4 Tische längs, 1,60 m unter dem Läufer
+  {const g=uid('g');for(let c=0;c<6;c++){const t=row(1985+(c-2.5)*P,1685+440,4,90,g);strike(t[3]);}}
+  // Schräge Blöcke
+  row(732,1577,3,-20);
+  strike(row(801,2015,4,-48)[0]);
+  strike(row(3381,1694,4,20)[3]);
+  strike(row(3133,2055,4,50)[3]);
+  // Bänke
+  for(const [x,y,r] of [[1245,474,90],[1245,1049,90],[2715,497,90],[2715,1127,90],[1670,1614,0],[2332,1614,0]]) add({kind:'bench',name:'Bank',x,y,w:500,h:40,rot:r});
+  // Nikolaus auf 2 Bühnenpodesten
+  add({kind:'stage',name:'Bühnenpodest',x:2472,y:105,w:100,h:200});
+  add({kind:'stage',name:'Bühnenpodest',x:2592,y:105,w:100,h:200});
+  add({kind:'text',name:'Text',x:2532,y:105,label:'Nikolaus',fontSize:40,bold:true});
+  // Verkauf, Kuchen, Getränke
+  for(const y of [470,690,910]) add({kind:'table',name:'Verkaufstisch',x:4330,y,w:220,h:80,rot:90,seats:{t:0,b:0,l:0,r:0},color:'#ffe0b2'});
+  add({kind:'table',name:'Verkaufstisch',x:4390,y:1060,w:220,h:80,seats:{t:0,b:0,l:0,r:0},color:'#ffe0b2'});
+  add({kind:'text',name:'Text',x:4450,y:690,label:'Verkauf',fontSize:48,bold:true,rot:90});
+  for(const [x,y,r] of [[4120,2885,90],[4120,2665,90],[4120,2445,90],[4270,2375,0],[4270,2955,0],[4420,2885,90],[4420,2665,90]]) add({kind:'table',name:'Kuchentheke',x,y,w:220,h:80,rot:r,seats:{t:0,b:0,l:0,r:0},color:'#bcaaa4'});
+  add({kind:'text',name:'Text',x:4270,y:2665,label:'Kuchen',fontSize:52,bold:true});
+  for(const [x,y,r] of [[115,1890,0],[175,2040,90],[175,2260,90]]) add({kind:'table',name:'Getränkestand',x,y,w:220,h:80,rot:r,seats:{t:0,b:0,l:0,r:0},color:'#b2dfdb'});
+  add({kind:'text',name:'Text',x:175,y:2450,label:'Getränke 2',fontSize:48,bold:true});
+  add({kind:'text',name:'Text',x:4720,y:1960,label:'→ Getränke 1',fontSize:48,bold:true});
+  // Schwarze Linien auf dem Hallenboden
+  add({kind:'line',name:'Schwarze Linie',pts:[[3720,55],[3720,1720]],width:6,color:'#111111'});
+  add({kind:'line',name:'Schwarze Linie',pts:[[1090,1905],[2062,1905]],width:6,color:'#111111'});
+  add({kind:'line',name:'Schwarze Linie',pts:[[1200,65],[1555,65]],width:6,color:'#111111'});
+  // Texte und Maße aus der Skizze
+  add({kind:'text',name:'Text',x:385,y:235,label:'Beginn 4,40 m mit erstem Tisch\nTischabstand 1,55 m',fontSize:40});
+  add({kind:'text',name:'Text',x:4100,y:150,label:'Beginn schwarzer Strich\nTischabstand zum Läufer 1,80 m\nTischabstand 1,55 m',fontSize:36});
+  add({kind:'text',name:'Text',x:4180,y:1840,label:'Beginn schwarzer Strich\nTischabstand zum Läufer 1,80 m\nTischabstand 1,55 m',fontSize:36});
+  add({kind:'text',name:'Text',x:720,y:2560,label:'Abstand ca. 1,60 m vom Läufer zum Tisch\nTischabstand 1,55 m\nSchwarze Markierung',fontSize:36});
+  add({kind:'line',name:'Hinweislinie',pts:[[1000,2465],[1090,1915]],width:3,color:'#374151',arrowEnd:true});
+  for(const p of [[[0,370],[440,370]],[[1130,525],[1130,680]],[[2660,228],[2840,228]],[[3990,490],[3990,645]],[[1380,1525],[1380,1685]],[[1437.5,2610],[1592.5,2610]]]) add({kind:'dim',name:'Maßlinie',pts:p,fontSize:32});
+  // Bleistift-Notizen der Skizze
+  add({kind:'text',name:'Notiz',x:1010,y:150,label:'schwarze Linie →',fontSize:36,color:PEN});
+  for(const x of [1450,1635]) add({kind:'line',name:'Notiz-Pfeil',pts:[[x,205],[x,85]],width:4,color:PEN,arrowEnd:true});
+  add({kind:'text',name:'Notiz',x:2800,y:1575,label:'3 Bänke',fontSize:40,color:PEN});
+  // Blaue Ergänzungen der Skizze
+  for(const p of [[[415,1570],[340,1415]],[[895,2200],[1005,2255]],[[3620,1620],[3660,1475]],[[3045,2280],[2935,2325]]]) add({kind:'line',name:'Skizze: blauer Pfeil',pts:p,width:5,color:SK,arrowEnd:true});
+  for(const [x,y,w,h,r] of [[375,1910,190,110,-5],[552,1880,170,100,-10],[700,1820,170,100,-15],[3226,1860,170,100,35],[3350,1962,170,100,35],[3460,2070,190,110,30]]) add({kind:'zone',name:'Skizze: blaue Ergänzung',x,y,w,h,rot:r,color:SK,opacity:0.12});
+  // Türen
+  const doors=[add({kind:'door2',name:'Eingang Regie',x:1872.5,y:0,w:225,h:25,label:'Eingang Regie'}),
+    add({kind:'door2',name:'Doppeltür',x:0,y:1570,w:260,h:25}),add({kind:'door2',name:'Doppeltür',x:4500,y:1500,w:260,h:25}),
+    add({kind:'door2',name:'Doppeltür',x:2127.5,y:3000,w:270,h:25}),add({kind:'door2',name:'Doppeltür',x:2402.5,y:3000,w:270,h:25})];
   d.objects=O;
-  const saveDoc=doc;doc=d;[ex1,ex2,dr].forEach(o=>wallSnap(o,500));doc=saveDoc;
+  const saveDoc=doc;doc=d;doors.forEach(o=>wallSnap(o,500));doc=saveDoc;
   return d;
 }
 function loadExample(){
